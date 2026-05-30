@@ -1,0 +1,327 @@
+/* YouTube Trackpad Navigator - Popup Styles */
+
+/* --- CSS Variables & Color System --- */
+:root {
+  --bg-panel: #0B0F19;        /* Deep Space Navy */
+  --bg-card: #151B2C;         /* Glass Navy Card */
+  --bg-card-hover: #1E263D;
+  
+  --color-text: #F8FAFC;      /* Crisp White */
+  --color-text-muted: #94A3B8;/* Slate Gray */
+  
+  --accent-cyan: #06B6D4;     /* Vibrant Cyan */
+  --accent-blue: #3B82F6;     /* Bright Royal Blue */
+  --accent-glow: rgba(6, 182, 212, 0.25);
+  
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-glow: rgba(6, 182, 212, 0.2);
+  
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- Base Resets & Layout --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 320px;
+  background-color: var(--bg-panel);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.control-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* --- Header --- */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.4));
+}
+
+.brand-text h1 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.brand-text p {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- Custom Toggle Switch --- */
+.switch-container {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.switch-container input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-switch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #334155;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.slider-switch:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #FFFFFF;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+input:checked + .slider-switch {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+}
+
+input:checked + .slider-switch:before {
+  transform: translateX(20px);
+}
+
+/* --- Body Configurations --- */
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.config-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.group-title {
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.group-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(6, 182, 212, 0.15);
+}
+
+.group-value.text-cyan {
+  color: #38BDF8;
+}
+
+.group-desc {
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+/* --- Custom Sliders --- */
+.slider-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: #1E293B;
+  outline: none;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+/* Track progress color for webkit */
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: #1E293B;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+  margin-top: -5px; /* Offset vertical align for webkit */
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background-color: var(--accent-cyan);
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* --- Help Card --- */
+.help-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.help-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-glow);
+}
+
+.help-card h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+.gesture-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gesture-visual {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trackpad-box {
+  background-color: #27314A;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.arrow {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  animation: pulse-arrow 1.5s infinite;
+}
+
+.arrow.left {
+  animation-delay: 0s;
+}
+
+.arrow.right {
+  animation-delay: 0.75s;
+}
+
+@keyframes pulse-arrow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.gesture-action {
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 11px;
+}
+
+/* --- Footer --- */
+.panel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.status-active {
+  color: #10B981; /* Green */
+}
+
+.status-disabled {
+  color: #EF4444; /* Red */
+}
+
+/* Disabling animation & opacity when extension toggle is turned off */
+.panel-body.disabled,
+.help-card.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  filter: grayscale(1);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}

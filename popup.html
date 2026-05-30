@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Trackpad Navigator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="control-panel">
+    <!-- Header -->
+    <header class="panel-header">
+      <div class="brand">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <div class="brand-text">
+          <h1>Trackpad Navigator</h1>
+          <p>YouTube macOS Edition</p>
+        </div>
+      </div>
+      <!-- Enable/Disable Switch -->
+      <label class="switch-container" id="toggle-label">
+        <input type="checkbox" id="enabled-toggle" checked>
+        <span class="slider-switch"></span>
+      </label>
+    </header>
+
+    <!-- Main Content Config -->
+    <main class="panel-body">
+      <!-- Group 1: Seek Step -->
+      <div class="config-group">
+        <div class="group-header">
+          <span class="group-title">Seek Interval</span>
+          <span class="group-value" id="seek-step-value">5s</span>
+        </div>
+        <div class="slider-wrapper">
+          <input type="range" id="seek-step" min="2" max="30" step="1" value="5">
+          <div class="slider-labels">
+            <span>2s</span>
+            <span>30s</span>
+          </div>
+        </div>
+        <p class="group-desc">Number of seconds to jump per seek step.</p>
+      </div>
+
+      <!-- Group 2: Sensitivity -->
+      <div class="config-group">
+        <div class="group-header">
+          <span class="group-title">Gesture Sensitivity</span>
+          <span class="group-value text-cyan" id="sensitivity-value">Balanced</span>
+        </div>
+        <div class="slider-wrapper">
+          <!-- Inverting visually: lower value (pixels) means higher sensitivity.
+               Threshold: 50 (Very High) to 250 (Very Low). Balanced: 100.
+               We will use values 50 to 250 in the slider, but map labels accordingly. -->
+          <input type="range" id="sensitivity" min="50" max="250" step="10" value="100">
+          <div class="slider-labels">
+            <span>High (Quick)</span>
+            <span>Low (Firm)</span>
+          </div>
+        </div>
+        <p class="group-desc">Length of swipe required to trigger a seek command.</p>
+      </div>
+
+      <!-- Group 3: Cooldown -->
+      <div class="config-group">
+        <div class="group-header">
+          <span class="group-title">Scroll Cooldown</span>
+          <span class="group-value" id="cooldown-value">250ms</span>
+        </div>
+        <div class="slider-wrapper">
+          <input type="range" id="cooldown" min="100" max="800" step="25" value="250">
+          <div class="slider-labels">
+            <span>Fast (100ms)</span>
+            <span>Slow (800ms)</span>
+          </div>
+        </div>
+        <p class="group-desc">Delay between consecutive seeks during a continuous swipe.</p>
+      </div>
+    </main>
+
+    <!-- Visual Swipe Help Card -->
+    <section class="help-card">
+      <h3>Quick Gesture Guide</h3>
+      <div class="gesture-row">
+        <div class="gesture-visual">
+          <span class="trackpad-box">Swipe Right</span>
+          <span class="arrow right">→</span>
+        </div>
+        <span class="gesture-action">Seek Forward</span>
+      </div>
+      <div class="gesture-row">
+        <div class="gesture-visual">
+          <span class="arrow left">←</span>
+          <span class="trackpad-box">Swipe Left</span>
+        </div>
+        <span class="gesture-action">Seek Backward</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="panel-footer">
+      <span>Status: <strong id="status-text" class="status-active">Active</strong></span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
